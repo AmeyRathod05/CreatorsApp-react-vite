@@ -1,21 +1,10 @@
-import type { ReactNode } from 'react'
-import { Lock, Play, Send } from 'lucide-react'
+import { Play, Send } from 'lucide-react'
 import { useApp } from '@/store/app'
 import heroImg from '@/assets/figma/hero.jpg'
 import grid1 from '@/assets/figma/grid-1.jpg'
 import grid2 from '@/assets/figma/grid-2.jpg'
 
 const ACCENT = '#592eff'
-
-function Chip({ children, tone = 'muted' }: { children: ReactNode; tone?: 'muted' | 'new' | 'ppv' | 'members' }) {
-  const styles = {
-    muted: 'bg-[#f5f6f9] text-[#5f5f69]',
-    new: 'bg-[#e6ecff] text-[#3753ca]',
-    ppv: 'bg-[#fce9e9] text-[#9c2227]',
-    members: 'bg-[#fcf2e0] text-[#8a5b0a]',
-  } as const
-  return <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${styles[tone]}`}>{children}</span>
-}
 
 export function CreatorSite({ accent = ACCENT, font = 'font-geist' }: { accent?: string; font?: string }) {
   const firstName = useApp((s) => s.firstName)
@@ -90,111 +79,106 @@ export function CreatorSite({ accent = ACCENT, font = 'font-geist' }: { accent?:
           </div>
         </div>
 
-        {/* Feed column */}
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex items-center justify-between border-b border-[#f0eeeb] pb-2">
-            <div className="flex gap-3 text-[11px] font-semibold">
-              <span className="rounded px-2 py-0.5 text-white" style={{ background: accent }}>All</span>
-              <span className="px-2 py-0.5 text-[#5f5f69]">Members Only</span>
-              <span className="px-2 py-0.5 text-[#5f5f69]">Public</span>
-            </div>
-            <span className="text-[10px] font-semibold text-[#353241]">Recent</span>
-          </div>
-
-          {/* Post 1: text */}
-          <div className="border-b border-[#f0eeeb] py-3">
-            <p className="text-[9px] text-[#6c6c77]">1h ago</p>
-            <p className="mt-1 text-[11px] font-medium leading-[15px] text-[#353241]">
-              Sunday market haul + what’s in my studio bag this week
-            </p>
-          </div>
-
-          {/* Post 2: multi image */}
-          <div className="border-b border-[#f0eeeb] py-3">
-            <p className="text-[9px] text-[#6c6c77]">2h ago</p>
-            <div className="mt-1.5 grid grid-cols-[1.7fr_1fr] grid-rows-2 gap-1">
-              <img src={grid1} alt="" className="row-span-2 h-full w-full rounded-lg object-cover" />
-              <img src={grid2} alt="" className="h-[74px] w-full rounded-lg object-cover" />
-              <div className="relative">
-                <img src={heroImg} alt="" className="h-[74px] w-full rounded-lg object-cover" />
-                <span className="absolute right-1 top-1 rounded bg-black/60 px-1 text-[11px] font-semibold text-white">+3</span>
-              </div>
-            </div>
-            <p className="mt-1.5 text-[11px] font-medium text-[#353241]">Studio shoot</p>
-          </div>
-
-          {/* Post 3: reel */}
-          <div className="border-b border-[#f0eeeb] py-3">
-            <p className="text-[9px] text-[#6c6c77]">18h ago</p>
-            <div className="relative mx-auto mt-1.5 flex h-[190px] w-[120px] items-center justify-center overflow-hidden rounded-lg bg-[#242429]">
-              <img src={grid2} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex size-8 items-center justify-center rounded-full bg-white/90">
-                  <Play className="ml-0.5 size-3.5 fill-[#242429] text-[#242429]" />
-                </div>
-              </div>
-              <span className="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1 py-0.5 text-[9px] font-semibold text-white">0:48</span>
-            </div>
-            <p className="mt-1.5 text-[11px] font-medium text-[#353241]">Quick tip: reset your breath before a hard set</p>
-          </div>
-
-          {/* Post 4: PPV */}
-          <div className="border-b border-[#f0eeeb] py-3">
-            <div className="flex items-center justify-between">
-              <p className="text-[9px] text-[#6c6c77]">2 days ago</p>
-              <Chip tone="ppv">PPV</Chip>
-            </div>
-            <div className="relative mt-1.5 overflow-hidden rounded-lg bg-[#242429]">
-              <img src={grid1} alt="" className="h-[130px] w-full object-cover opacity-80" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5">
-                <span className="flex items-center gap-1 rounded-md bg-white px-2 py-1 text-[10px] font-semibold text-[#353241]">
-                  <Lock className="size-2.5" /> Unlock · ₹99
-                </span>
-                <span className="text-[9px] text-white/80">Full studio walkthrough + gear list</span>
-              </div>
-            </div>
-            <p className="mt-1.5 text-[11px] font-medium text-[#353241]">Full studio walkthrough + gear list (members bonus cut)</p>
-          </div>
-
-          {/* Post 5: poll */}
-          <div className="border-b border-[#f0eeeb] py-3">
-            <div className="flex items-center justify-between">
-              <p className="text-[9px] text-[#6c6c77]">3 days ago</p>
-              <Chip tone="new">New Post</Chip>
-            </div>
-            <p className="mt-1.5 text-[11px] font-medium text-[#353241]">Which workout style should I cover next week?</p>
-            <div className="mt-2 space-y-1">
+        {/* Content column: highlights, subscriptions, live Q&A */}
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          {/* Highlights */}
+          <section className="flex flex-col gap-2">
+            <p className="text-[12px] font-semibold text-[#353241]">Highlights</p>
+            <div className="flex gap-3 overflow-hidden">
               {[
-                { label: 'HIIT', pct: 62 },
-                { label: 'Yoga Flow', pct: 38 },
-              ].map((o) => (
-                <div key={o.label} className="flex h-[18px] items-center rounded-[5px] bg-[#f0eeeb]">
-                  <span className="h-full rounded-[5px]" style={{ width: `${o.pct}%`, background: accent }} />
-                  <span className="ml-1.5 text-[9px] font-medium text-[#353241]">{o.label}</span>
-                  <span className="ml-auto mr-1.5 text-[9px] font-semibold text-[#5f5f69]">{o.pct}%</span>
+                { label: 'Yoga', img: grid1 },
+                { label: 'Recipes', img: grid2 },
+                { label: 'Studio', img: heroImg },
+                { label: 'Q&A', img: grid1 },
+                { label: 'Travel', img: grid2 },
+                { label: 'Tips', img: heroImg },
+              ].map((h) => (
+                <div key={h.label} className="flex w-[64px] shrink-0 flex-col items-center gap-1">
+                  <span
+                    className="size-[52px] rounded-full border-2 p-[2px]"
+                    style={{ borderColor: accent }}
+                  >
+                    <img src={h.img} alt="" className="h-full w-full rounded-full object-cover" />
+                  </span>
+                  <span className="text-[9px] font-medium text-[#5f5f69]">{h.label}</span>
                 </div>
               ))}
             </div>
-          </div>
+          </section>
 
-          {/* Post 6: members locked */}
-          <div className="border-b border-[#f0eeeb] py-3">
+          {/* Subscriptions */}
+          <section className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <p className="text-[9px] text-[#6c6c77]">4 days ago</p>
-              <Chip tone="members">Members</Chip>
+              <p className="text-[12px] font-semibold text-[#353241]">Subscriptions</p>
+              <span className="text-[10px] font-semibold" style={{ color: accent }}>See all</span>
             </div>
-            <div className="relative mt-1.5 grid grid-cols-[1.7fr_1fr] grid-rows-2 gap-1 overflow-hidden rounded-lg">
-              <img src={grid1} alt="" className="row-span-2 h-[150px] w-full object-cover" />
-              <img src={grid2} alt="" className="h-[73px] w-full object-cover" />
+            <div className="grid grid-cols-3 gap-1.5">
+              <img src={grid1} alt="" className="h-[110px] w-full rounded-lg object-cover" />
+              <img src={grid2} alt="" className="h-[110px] w-full rounded-lg object-cover" />
               <div className="relative">
-                <img src={heroImg} alt="" className="h-[73px] w-full object-cover" />
-                <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                  <Lock className="size-4 text-white" />
-                </div>
+                <img src={heroImg} alt="" className="h-[110px] w-full rounded-lg object-cover" />
+                <span className="absolute bottom-1.5 right-1.5 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-semibold text-white">
+                  +12
+                </span>
               </div>
             </div>
-            <p className="mt-1.5 text-[11px] font-medium text-[#353241]">Monthly members-only yoga series — week 3</p>
-          </div>
+            <div className="mt-1 flex flex-col gap-1.5">
+              {[
+                { name: 'Monthly', price: '₹499/mo', tag: 'Most popular' },
+                { name: 'Quarterly', price: '₹1,299', tag: null },
+                { name: 'Yearly', price: '₹4,999', tag: null },
+              ].map((p) => (
+                <div
+                  key={p.name}
+                  className="flex items-center gap-2 rounded-lg border border-line bg-white px-2.5 py-2"
+                >
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <span className="text-[11px] font-semibold text-[#353241]">{p.name}</span>
+                    <span className="text-[9px] text-[#6c6c77]">{p.price}</span>
+                  </div>
+                  {p.tag && (
+                    <span className="rounded-full px-1.5 py-0.5 text-[8px] font-semibold text-white" style={{ background: accent }}>
+                      {p.tag}
+                    </span>
+                  )}
+                  <button
+                    className="rounded-md px-2.5 py-1 text-[10px] font-semibold text-white"
+                    style={{ background: accent }}
+                  >
+                    Join
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Live Q&A */}
+          <section className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <p className="text-[12px] font-semibold text-[#353241]">Live Q&A</p>
+              <span className="flex items-center gap-1 text-[10px] font-semibold text-[#d94848]">
+                <span className="size-1.5 rounded-full bg-[#d94848]" /> Live
+              </span>
+            </div>
+            <div className="flex items-center gap-3 rounded-lg border border-line bg-white p-2.5">
+              <div className="relative size-[44px] shrink-0 overflow-hidden rounded-lg">
+                <img src={heroImg} alt="" className="h-full w-full object-cover" />
+                <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                  <Play className="ml-0.5 size-3 fill-white text-white" />
+                </div>
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col">
+                <span className="text-[11px] font-semibold text-[#353241]">Sunday Reset Q&A</span>
+                <span className="text-[9px] text-[#6c6c77]">Sun, 6:00 PM · 24 going</span>
+              </div>
+              <button
+                className="rounded-md px-2.5 py-1 text-[10px] font-semibold text-white"
+                style={{ background: accent }}
+              >
+                RSVP
+              </button>
+            </div>
+          </section>
         </div>
       </div>
 
