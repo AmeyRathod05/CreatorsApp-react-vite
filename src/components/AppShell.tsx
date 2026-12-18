@@ -79,7 +79,8 @@ export function AppShell({
   const username = useApp((s) => s.username) || 'aanya'
   const firstName = useApp((s) => s.firstName)
   const lastName = useApp((s) => s.lastName)
-  const avatar = useApp((s) => s.avatar)
+  const rawAvatar = useApp((s) => s.avatar)
+  const avatar = rawAvatar && !rawAvatar.startsWith('blob:') ? rawAvatar : null
   const displayName = [firstName, lastName].filter(Boolean).join(' ') || 'Karina Dang'
   const initials = initialsOf(firstName, lastName, username)
   const [copied, setCopied] = useState(false)

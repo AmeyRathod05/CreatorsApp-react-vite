@@ -16,6 +16,7 @@ export default function App() {
         <Route path="/auth/password" element={<AuthFlow />} />
         <Route path="/auth/otp" element={<AuthFlow />} />
         <Route path="/auth/reset" element={<AuthFlow />} />
+        <Route path="/auth/reset-password" element={<AuthFlow />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/website" element={<Website />} />
         <Route path="/home" element={<Home />} />

@@ -8,7 +8,7 @@ export function AuthBackdrop() {
   return (
     <div className="fixed inset-0 overflow-hidden bg-white">
       <img src={authBg} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-white/40 backdrop-blur-[14px]" />
+      <div className="absolute inset-0 bg-white/40 backdrop-blur-[5px]" />
     </div>
   )
 }
@@ -95,7 +95,7 @@ export function Field({
         onChange={(e) => onChange?.(e.target.value)}
         onKeyDown={onKeyDown}
         placeholder={placeholder}
-        className="h-full w-full bg-transparent text-base leading-6 text-ink outline-none placeholder:text-muted"
+        className="h-full w-full bg-transparent text-base leading-6 text-ink outline-none placeholder:text-gray-500"
       />
       {right}
     </div>

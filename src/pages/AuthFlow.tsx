@@ -65,7 +65,7 @@ function Choice() {
     <AuthCard>
       <div className="flex flex-col items-center gap-6 px-12 pb-8 pt-12">
         <img src={brandMark} alt="Creators.app" className="size-[72px] rounded-[36px] object-cover" />
-        <div className="flex w-full flex-col gap-1">
+        <div className="flex text-center w-full flex-col gap-1">
           <h1 className="text-xl font-semibold leading-7 text-ink-2">Welcome to Creators.app</h1>
           <p className="text-base leading-6 text-ink-3">Please sign in or sign up below.</p>
         </div>
@@ -97,6 +97,17 @@ function Choice() {
         <Btn variant={value ? 'primary' : 'disabled'} onClick={submit} disabled={!value}>
           {isEmail ? 'Continue with Email' : 'Send Code'}
         </Btn>
+        <div className="flex w-full justify-end">
+  <button
+    onClick={() => {
+      set({ email: isEmail ? value : '', stage: 'reset-request' })
+      nav('/auth/reset')
+    }}
+    className="text-base font-semibold leading-6 text-ink-3"
+  >
+    Forgot password?
+  </button>
+</div>
       </div>
       {isEmail && (
         <>
@@ -297,9 +308,23 @@ function Reset() {
           </p>
         </div>
         {sent ? (
-          <Btn variant="primary" onClick={() => { set({ stage: 'password' }); nav('/auth/password') }}>
-            Back to Log In
-          </Btn>
+          <>
+            <Btn
+              variant="primary"
+              onClick={() => {
+                set({ stage: 'reset-password' })
+                nav('/auth/reset-password')
+              }}
+            >
+              Set a new password
+            </Btn>
+            <button
+              onClick={() => { set({ stage: 'password' }); nav('/auth/password') }}
+              className="text-center text-base font-semibold leading-6 text-ink-3"
+            >
+              Back to Log In
+            </button>
+          </>
         ) : (
           <Btn
             variant="primary"
@@ -317,11 +342,124 @@ function Reset() {
   )
 }
 
+/* ---------- reset: set new password ---------- */
+function NewPassword() {
+  const { email, set } = useApp()
+  const [pw, setPw] = useState('')
+  const [confirm, setConfirm] = useState('')
+  const [show, setShow] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [done, setDone] = useState(false)
+  const nav = useNavigate()
+
+  const eye = (
+    <button onClick={() => setShow(!show)} className="ml-2">
+      {show ? <EyeOff className="size-5 text-ink-2" /> : <Eye className="size-5 text-ink-2" />}
+    </button>
+  )
+
+  const submit = () => {
+    if (!passwordOk(pw)) {
+      setError('Password must be 8+ characters and include a letter, a number, and a symbol.')
+      return
+    }
+    if (pw !== confirm) {
+      setError('Passwords do not match.')
+      return
+    }
+    setError(null)
+    setDone(true)
+  }
+
+  if (done) {
+    return (
+      <AuthCard>
+        <div className="flex flex-col gap-6 p-12">
+          <div className="flex flex-col gap-1">
+            <h2 className="text-lg font-medium leading-7 text-ink-2">Password updated</h2>
+            <p className="text-base leading-6 text-ink-3">
+              Your password has been changed. Log in with your new password.
+            </p>
+          </div>
+          <Btn
+            variant="primary"
+            onClick={() => {
+              set({ stage: 'password' })
+              nav('/auth/password')
+            }}
+          >
+            Back to Log In
+          </Btn>
+        </div>
+      </AuthCard>
+    )
+  }
+
+  return (
+    <AuthCard>
+      <div className="flex flex-col gap-6 p-12">
+        <BackRow
+          onClick={() => {
+            set({ stage: 'reset-sent' })
+            nav('/auth/reset')
+          }}
+        />
+        <EmailChip
+          email={email || 'aanya@example.com'}
+          onEdit={() => {
+            set({ stage: 'choice' })
+            nav('/auth')
+          }}
+        />
+        <div className="flex flex-col gap-1">
+          <h2 className="text-lg font-medium leading-7 text-ink-2">Set a new password</h2>
+          <p className="text-base leading-6 text-ink-3">Choose a new password for your account.</p>
+        </div>
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
+            <Field
+              type={show ? 'text' : 'password'}
+              value={pw}
+              onChange={(v) => {
+                setPw(v)
+                setError(null)
+              }}
+              placeholder="New password"
+              error={!!error}
+              right={eye}
+            />
+            <p className="font-inter text-xs leading-[14.5px] text-gray-500">
+              Use 8+ characters with a mix of letters, numbers &amp; symbols.
+            </p>
+          </div>
+          <Field
+            type={show ? 'text' : 'password'}
+            value={confirm}
+            onChange={(v) => {
+              setConfirm(v)
+              setError(null)
+            }}
+            placeholder="Confirm new password"
+            error={!!error}
+            right={eye}
+            onKeyDown={(e) => e.key === 'Enter' && submit()}
+          />
+          {error && <ErrorNote>{error}</ErrorNote>}
+        </div>
+        <Btn variant={pw && confirm ? 'primary' : 'disabled'} onClick={submit} disabled={!pw || !confirm}>
+          Update Password
+        </Btn>
+      </div>
+    </AuthCard>
+  )
+}
+
 const ROUTE_STAGE: Record<string, AuthStage> = {
   '/auth': 'choice',
   '/auth/password': 'password',
   '/auth/otp': 'otp',
   '/auth/reset': 'reset-request',
+  '/auth/reset-password': 'reset-password',
 }
 
 export function AuthFlow() {
@@ -345,6 +483,8 @@ export function AuthFlow() {
       <Otp />
     ) : stage === 'reset-request' || stage === 'reset-sent' ? (
       <Reset />
+    ) : stage === 'reset-password' ? (
+      <NewPassword />
     ) : (
       <Choice />
     )

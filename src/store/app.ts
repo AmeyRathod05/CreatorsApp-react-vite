@@ -9,6 +9,7 @@ export type AuthStage =
   | 'otp'
   | 'reset-request'
   | 'reset-sent'
+  | 'reset-password'
   | 'profile'
   | 'website'
 

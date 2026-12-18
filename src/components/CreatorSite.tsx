@@ -9,7 +9,8 @@ const ACCENT = '#592eff'
 export function CreatorSite({ accent = ACCENT, font = 'font-geist' }: { accent?: string; font?: string }) {
   const firstName = useApp((s) => s.firstName)
   const username = useApp((s) => s.username)
-  const avatar = useApp((s) => s.avatar)
+  const rawAvatar = useApp((s) => s.avatar)
+  const avatar = rawAvatar && !rawAvatar.startsWith('blob:') ? rawAvatar : null
   const letter = ((firstName.trim()[0] || username.trim()[0] || 'A').toUpperCase())
   return (
     <div className={`flex h-full w-full flex-col bg-white ${font}`}>

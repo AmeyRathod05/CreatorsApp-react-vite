@@ -32,9 +32,12 @@ export function Profile() {
     }
     setAvatarErr(false)
     setError(null)
-    const url = URL.createObjectURL(f)
-    setPendingImg(url)
-    setCropOpen('crop')
+    const reader = new FileReader()
+    reader.onload = () => {
+      setPendingImg(reader.result as string)
+      setCropOpen('crop')
+    }
+    reader.readAsDataURL(f)
   }
 
   const savePhoto = () => {
@@ -62,6 +65,7 @@ export function Profile() {
   }
 
   const complete = !!(fn.trim() && ln.trim() && un.trim())
+  const avatarSrc = avatar && !avatar.startsWith('blob:') ? avatar : null
 
   return (
     <div className="relative flex min-h-screen items-center justify-center py-10">
@@ -82,10 +86,10 @@ export function Profile() {
               }`}
               style={{ background: '#d9d9d9' }}
             >
-              {avatar ? (
-                <img src={avatar} alt="" className="h-full w-full object-cover" />
+              {avatarSrc ? (
+                <img src={avatarSrc} alt="" className="h-full w-full object-cover" />
               ) : (
-                <User className="size-12 text-[#353241]" strokeWidth={1.5} />
+                <User className="size-12 text-[#353241]" strokeWidth={3} />
               )}
             </button>
             <button
