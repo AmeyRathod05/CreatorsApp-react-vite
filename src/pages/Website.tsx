@@ -30,9 +30,9 @@ export function Website() {
         Preview and customize the look — you can always change this later.
       </p>
 
-      <div className="mx-auto mt-6 flex max-w-[1400px] items-start gap-6">
+      <div className="mx-auto mt-10 flex max-w-[1400px] items-start gap-6">
         {/* Left: browser preview + actions */}
-        <div className="flex w-[800px] shrink-0 flex-col gap-6">
+        <div className="flex w-[800px] shrink-0 flex-col gap-10">
           <div className="overflow-hidden rounded-2xl border border-line shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
             {/* Chrome bar */}
             <div className="flex h-11 items-center gap-2 bg-[#f1f0ec] pl-4">
@@ -44,13 +44,13 @@ export function Website() {
               </div>
             </div>
             {/* Site */}
-            <div className="h-[700px] overflow-hidden">
+            <div className="site-scroll h-[700px] overflow-y-auto">
               <CreatorSite accent={accent} font={fontCss} />
             </div>
           </div>
 
           {/* Action buttons */}
-          <div className="flex gap-[17px]">
+          <div className="flex w-[512px] max-w-full gap-[17px]">
             <button
               onClick={() => nav('/dashboard')}
               className="h-16 flex-[1.3] rounded-lg bg-primary font-inter text-base font-medium text-white"
@@ -67,7 +67,7 @@ export function Website() {
         </div>
 
         {/* Right: customize panel + perks */}
-        <div className="flex w-[512px] shrink-0 flex-col gap-6">
+        <div className="flex w-[512px] shrink-0 flex-col gap-3">
           <div className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-7 shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
             <div>
               <h2 className="font-inter text-xl font-bold text-[#353241]">Make it yours</h2>
